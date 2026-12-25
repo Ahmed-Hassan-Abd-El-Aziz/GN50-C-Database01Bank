@@ -127,3 +127,16 @@ erDiagram
         string AccountNumber FK
     }
 ```
+
+## Design notes
+
+- **AccountOwnership is an entity, not a link table.** The sheet asks for the date ownership
+  started, the ownership type and whether the account is active, so the relationship itself carries
+  data and needs its own composite key.
+- **Balance is stored on Account and updated by transactions.** The sheet says a transaction adjusts
+  the balance; keeping the running balance on the account is what makes statements cheap to produce,
+  while the transaction rows remain the history of how it got there.
+- **The manager link sits on Branch.** "Each branch has one manager" is 1:1, so the foreign key goes
+  on the branch side.
+- **A branch check happens before an account is created.** That is an application rule; the design
+  supports it because BranchCode is a required foreign key on Account.
