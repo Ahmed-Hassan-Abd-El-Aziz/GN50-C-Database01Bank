@@ -4,3 +4,42 @@ The National Bank Group operates several branches across the country. This repos
 database design for the system described in the Database 01 sheet: the requirement text, the
 entities and their attributes, and the entity-relationship diagram. There is no code in this
 assignment; the deliverable is the design.
+
+## Requirement (from the sheet)
+
+Each branch has its own name, unique branch code, address, contact phone number, and manager who
+oversees daily operations. A branch can manage many accounts, but each account must belong to one
+branch only. The bank serves both individuals and businesses.
+
+Each branch has one manager, who oversees daily operations. Every manager has a unique
+identification, along with personal details such as full name, email address, phone number, and
+hire date.
+
+Customers usually visit the nearest branch to open and manage their accounts, though they may use
+services from any branch once registered in the system. Every customer has a unique identification
+number, along with personal details such as full name, date of birth, national ID, email address,
+phone number, and home address. Some customers are individuals, while others represent businesses
+or organizations.
+
+Customers can open one or more bank accounts, and sometimes two or more customers share the same
+account (such as a joint savings account between business partners). Each account is identified by
+a unique account number. The system also records the account type (savings, current, business),
+opening date, current balance, and the branch where the account was first created.
+
+When customers are linked to accounts, the bank keeps track of the relationship between customers
+and accounts: the date ownership starts, the ownership type (primary holder or co-holder), and
+whether the account is active or closed.
+
+For transparency and financial tracking, the bank stores all transactions related to each account.
+A transaction includes a transaction number, transaction date, amount, transaction type (deposit,
+withdrawal, transfer, payment), and a short description of the purpose. Each transaction must be
+tied to the specific account it affects. The system maintains a complete transaction history so
+account statements can be generated at any time.
+
+Whenever a new account is created, the system verifies that the branch exists and that the
+customer(s) linked to the account are already registered. If two customers open a joint account,
+both appear in the system as account owners. When a transaction occurs, it adjusts the account
+balance by the transaction type: deposits increase the balance, withdrawals and payments decrease
+it. Managers at each branch monitor all accounts under their branch and the accuracy of recorded
+transactions. A single customer may hold accounts across different branches, and customer data must
+stay accurate and consistent across all branches.
