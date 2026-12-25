@@ -67,3 +67,63 @@ stay accurate and consistent across all branches.
 - An **Account** has many **Transactions**; each transaction belongs to exactly one account (1:N).
 - A customer's accounts may sit in different branches; nothing ties a customer to a single branch,
   which is why the branch link lives on the account, not on the customer.
+
+## ERD
+
+```mermaid
+erDiagram
+    MANAGER ||--|| BRANCH : "manages"
+    BRANCH ||--o{ ACCOUNT : "holds"
+    CUSTOMER ||--o{ ACCOUNT_OWNERSHIP : "owns"
+    ACCOUNT ||--o{ ACCOUNT_OWNERSHIP : "has holders"
+    ACCOUNT ||--o{ TRANSACTION : "records"
+
+    MANAGER {
+        int ManagerID PK
+        string FullName
+        string Email
+        string Phone
+        date HireDate
+    }
+    BRANCH {
+        string BranchCode PK
+        string Name
+        string Address
+        string Phone
+        int ManagerID FK
+    }
+    CUSTOMER {
+        int CustomerID PK
+        string FullName
+        date DateOfBirth
+        string NationalID
+        string Email
+        string Phone
+        string HomeAddress
+        string CustomerType
+        string OrganizationName
+    }
+    ACCOUNT {
+        string AccountNumber PK
+        string AccountType
+        date OpeningDate
+        decimal CurrentBalance
+        string BranchCode FK
+        string Status
+    }
+    ACCOUNT_OWNERSHIP {
+        string AccountNumber PK, FK
+        int CustomerID PK, FK
+        date OwnershipStartDate
+        string OwnershipType
+        bool IsActive
+    }
+    TRANSACTION {
+        int TransactionNumber PK
+        datetime TransactionDate
+        decimal Amount
+        string TransactionType
+        string Description
+        string AccountNumber FK
+    }
+```
