@@ -46,3 +46,14 @@ balance by the transaction type: deposits increase the balance, withdrawals and 
 it. Managers at each branch monitor all accounts under their branch and the accuracy of recorded
 transactions. A single customer may hold accounts across different branches, and customer data must
 stay accurate and consistent across all branches.
+
+## Entities
+
+| Entity | Key | Attributes |
+| --- | --- | --- |
+| Manager | ManagerID | FullName, Email, Phone, HireDate |
+| Branch | BranchCode | Name, Address, Phone, ManagerID (FK, one manager per branch) |
+| Customer | CustomerID | FullName, DateOfBirth, NationalID, Email, Phone, HomeAddress, CustomerType (Individual / Business), OrganizationName |
+| Account | AccountNumber | AccountType, OpeningDate, CurrentBalance, BranchCode (FK), Status |
+| AccountOwnership | AccountNumber + CustomerID | OwnershipStartDate, OwnershipType (Primary / Co-holder), IsActive |
+| Transaction | TransactionNumber | TransactionDate, Amount, TransactionType (Deposit / Withdrawal / Transfer / Payment), Description, AccountNumber (FK) |
