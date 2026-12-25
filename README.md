@@ -3,6 +3,17 @@ the pull request from `Assignment` into `Dev` is where the review happens.
 
 # Bank Management System — Database 01 (ERD)
 
+## Source
+
+`Bank Management System.docx` in the course Drive, Database 01 > Session 01 [ERD] > Data > Task.
+
+## Business rules captured
+
+1. A new account is only created when the branch exists and every linked customer is already registered.
+2. A joint account records every owner in AccountOwnership, with the ownership type (primary or co-holder).
+3. Every transaction adjusts CurrentBalance: deposits increase it, withdrawals and payments decrease it.
+4. Managers monitor every account under their own branch and the accuracy of its transactions.
+
 The National Bank Group operates several branches across the country. This repository holds the
 database design for the system described in the Database 01 sheet: the requirement text, the
 entities and their attributes, and the entity-relationship diagram. There is no code in this
