@@ -57,3 +57,13 @@ stay accurate and consistent across all branches.
 | Account | AccountNumber | AccountType, OpeningDate, CurrentBalance, BranchCode (FK), Status |
 | AccountOwnership | AccountNumber + CustomerID | OwnershipStartDate, OwnershipType (Primary / Co-holder), IsActive |
 | Transaction | TransactionNumber | TransactionDate, Amount, TransactionType (Deposit / Withdrawal / Transfer / Payment), Description, AccountNumber (FK) |
+
+## Relationships
+
+- A **Branch** has exactly one **Manager**; one manager runs one branch (1:1).
+- A **Branch** manages many **Accounts**; each account belongs to exactly one branch (1:N).
+- A **Customer** can hold many accounts, and an account can have several customers (M:N), resolved
+  by **AccountOwnership**, which also carries the ownership dates, ownership type and active flag.
+- An **Account** has many **Transactions**; each transaction belongs to exactly one account (1:N).
+- A customer's accounts may sit in different branches; nothing ties a customer to a single branch,
+  which is why the branch link lives on the account, not on the customer.
